@@ -34,6 +34,7 @@
 #include "replays.h"
 #include <debug.h>
 #include "enhancements/freecam/freecam.h"
+#include "enhancements/rumble.h"
 #include "engine/editor/Editor.h"
 #include "port/interpolation/FrameInterpolation.h"
 #include "engine/wasm.h"
@@ -1175,6 +1176,7 @@ void thread5_iteration(void) {
     profiler_log_thread5_time(THREAD5_START);
     config_gfx_pool();
     read_controllers();
+    rumble_update();
     FB_CreateFramebuffers();
     clear_framebuffer(0); // Clear the framebuffer
     game_state_handler();

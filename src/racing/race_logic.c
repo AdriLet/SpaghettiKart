@@ -18,6 +18,7 @@
 #include "spawn_players.h"
 #include "audio/external.h"
 #include "race_logic.h"
+#include "enhancements/rumble.h"
 #include "skybox_and_splitscreen.h"
 #include "math_util_2.h"
 #include "effects.h"
@@ -1121,6 +1122,8 @@ void func_802903D8(Player* playerOne, Player* playerTwo) {
     if (sp74 > 0) {
         return;
     }
+
+    rumble_kart_contact(playerOne, playerTwo);
 
     if (playerOne->type & PLAYER_UNKNOWN_0x40) {
         if (playerTwo->type & PLAYER_UNKNOWN_0x40) {

@@ -326,6 +326,13 @@ void PortMenu::AddSettings() {
         .CVar(CVAR_CONTROLLER_CONFIGURATION_WINDOW_OPEN)
         .WindowName("Input Editor")
         .Options(ButtonOptions().Tooltip("Enables the separate Bindings Window.").Size(Sizes::Inline));
+    AddWidget(path, "Rumble", WIDGET_SEPARATOR_TEXT);
+    AddWidget(path, "Enable Rumble", WIDGET_CVAR_CHECKBOX)
+        .CVar("gEnhancements.Rumble")
+        .Options(CheckboxOptions()
+                     .Tooltip("Makes the controller rumble on crashes, item hits, boosts, mini-turbos, landings and "
+                              "kart contacts. Rumble strength can be set for each controller in the Bindings window.")
+                     .DefaultValue(true));
 }
 int32_t motionBlurStrength;
 

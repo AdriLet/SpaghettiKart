@@ -22,6 +22,7 @@
 #include "sounds.h"
 #include "port/Game.h"
 #include "src/enhancements/moon_jump.h"
+#include "src/enhancements/rumble.h"
 #include "engine/Matrix.h"
 
 extern s32 D_8018D168;
@@ -872,6 +873,7 @@ void func_8002A79C(Player* player, s8 arg1) {
         player->unk_23A = 0;
         player->driftState = 0;
         player->unk_228 = 0;
+        rumble_mini_turbo(player);
         if (D_8015F890 != 1) {
             if ((player->type & PLAYER_HUMAN) && !(player->type & PLAYER_INVISIBLE_OR_BOMB)) {
                 func_800C9250(arg1);
@@ -1122,6 +1124,7 @@ void func_8002B218(Player* player) {
 }
 
 void apply_triggers(Player* player, s8 playerId, UNUSED s8 screenId) {
+    rumble_triggers(player);
     if ((player->triggers & HIGH_TUMBLE_TRIGGER) == HIGH_TUMBLE_TRIGGER) {
         trigger_high_tumble(player, playerId);
     }
@@ -1831,6 +1834,8 @@ void func_8002D028(Player* player, s8 arg1) {
 }
 
 void func_8002D268(Player* player, UNUSED Camera* camera, s8 screenId, s8 playerId) {
+    s32 rumbleEffects = player->effects;
+    s32 rumbleAirFrames = player->unk_0C2;
     Vec3f sp184 = { 0.0, 0.0, 1.0 };
     Vec3f sp178 = { 0.0, 0.0, 0.0 };
     Vec3f sp16C = { 0.0, 0.0, 0.0 };
@@ -2149,6 +2154,7 @@ void func_8002D268(Player* player, UNUSED Camera* camera, s8 screenId, s8 player
         player->unk_078 = (s16) (((s16) player->unk_078) / 2);
     }
     update_player_environment_and_hazard_state(player, playerId);
+    rumble_landing(player, rumbleEffects, rumbleAirFrames);
 }
 
 void set_player_height(Player* player) {
@@ -2168,6 +2174,8 @@ void set_player_height(Player* player) {
 }
 
 void func_8002E594(Player* player, UNUSED Camera* camera, s8 screenId, s8 playerId) {
+    s32 rumbleEffects = player->effects;
+    s32 rumbleAirFrames = player->unk_0C2;
     Vec3f spEC = { 0.0f, 0.0f, 1.0f };
     Vec3f spE0 = { 0.0f, 0.0f, 0.0f };
     Vec3f spD4 = { 0.0f, 0.0f, 0.0f };
@@ -2411,6 +2419,7 @@ void func_8002E594(Player* player, UNUSED Camera* camera, s8 screenId, s8 player
         }
     }
     update_player_environment_and_hazard_state(player, playerId);
+    rumble_landing(player, rumbleEffects, rumbleAirFrames);
 }
 
 void control_cpu_movement(Player* player, UNUSED Camera* camera, s8 screenId, s8 playerId) {
